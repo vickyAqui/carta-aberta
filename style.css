@@ -231,8 +231,8 @@ p, h1, h2, h3 { margin: 0; }
   padding: 28px 16px 40px;
   background: rgba(20, 13, 9, 0.72);
   overflow-y: auto;
-  backdrop-filter: blur(3px);
-  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
 }
 
 .letter-overlay.open {
@@ -243,7 +243,7 @@ p, h1, h2, h3 { margin: 0; }
   position: relative;
   width: min(860px, 100%);
   margin: auto;
-  animation: paperIn 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: paperIn 0.85s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @keyframes paperIn {

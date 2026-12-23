@@ -279,17 +279,9 @@ function buildEnvelope() {
   envelopeGroup.add(box(0.03, 0.01, 1.82, envLine, 1.38,0.045,0));
   envelopeGroup.add(box(0.03, 0.01, 1.82, envLine, -1.38,0.045,0));
 
-  // Inner letter peeking slightly
-  const letterSheet = box(2.4, 0.015, 1.45, mat(0xf0e6cf, 0.95, 0.01), 0, 0.05, 0.05);
-  envelopeGroup.add(letterSheet);
-  // fake writing lines
-  for (let i=0;i<5;i++) {
-    const lw = 1.2 - i*0.12;
-    const line = box(lw, 0.005, 0.03, mat(0x8a7665, 0.9, 0), -0.2 + (1.2-lw)/2, 0.062, -0.35 + i*0.18);
-    envelopeGroup.add(line);
-  }
-
-  // Wax seal
+  // Subtle center fold/seam for realism (closed envelope)
+  const seam = box(0.015, 0.01, 1.55, mat(0xbfae8f, 0.9, 0.02), 0, 0.046, 0.05);
+  envelopeGroup.add(seam);
   const seal = cyl(0.26, 0.26, 0.07, 24, mat(0x8b2f2a, 0.45, 0.08), 0, 0.07, -0.12);
   envelopeGroup.add(seal);
   const sealInner = cyl(0.16, 0.18, 0.03, 20, mat(0xa03a33, 0.4, 0.1), 0, 0.11, -0.12);
@@ -403,11 +395,15 @@ function buildDecorations() {
   s3.rotation.x = -Math.PI/2; s3.position.set(-3.2, 0.275, 1.3); deskGroup.add(s3);
 }
 
+
+let hoveredEnvelope = false;
+let hoverGlow = 0;
+
 function setupControls() {
   canvas.addEventListener('pointerdown', onPointerDown);
   canvas.addEventListener('pointermove', onPointerMove);
   canvas.addEventListener('pointerup', onPointerUp);
-  canvas.addEventListener('pointerleave', onPointerUp);
+  canvas.addEventListener('pointerleave', () => { isDragging = false; prevPointer = null; setHover(false); });
   canvas.addEventListener('pointercancel', onPointerUp);
   canvas.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });
 }
@@ -420,11 +416,16 @@ function onPointerDown(e) {
   hideHint();
 }
 function onPointerMove(e) {
+  const rect = canvas.getBoundingClientRect();
+  const x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+  const y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+  updateHover(x, y);
+
   if (!isDragging || !prevPointer) return;
   const dx = e.clientX - prevPointer.x;
   const dy = e.clientY - prevPointer.y;
-  targetRotY += dx * 0.006;
-  targetRotX += dy * 0.004;
+  targetRotY += dx * 0.0055;
+  targetRotX += dy * 0.0035;
   targetRotX = Math.max(-0.7, Math.min(0.25, targetRotX));
   targetRotY = Math.max(-1.2, Math.min(1.2, targetRotY));
   prevPointer = { x: e.clientX, y: e.clientY };
@@ -448,6 +449,20 @@ function hideHint() {
   if (hint) hint.classList.add('hidden');
 }
 
+function updateHover(ndcX, ndcY) {
+  if (!raycaster || !camera || !envelopeGroup) return;
+  raycaster.setFromCamera({ x: ndcX, y: ndcY }, camera);
+  const targets = [];
+  envelopeGroup.traverse((obj) => { if (obj.isMesh) targets.push(obj); });
+  const hits = raycaster.intersectObjects(targets, false);
+  setHover(hits.length > 0);
+}
+
+function setHover(isOn) {
+  hoveredEnvelope = isOn;
+  if (canvas) canvas.style.cursor = isOn ? 'pointer' : (isDragging ? 'grabbing' : 'grab');
+}
+
 function handlePick(e) {
   if (!raycaster || !camera || !envelopeGroup) return;
   const rect = canvas.getBoundingClientRect();
@@ -458,8 +473,9 @@ function handlePick(e) {
   envelopeGroup.traverse((obj) => { if (obj.isMesh) targets.push(obj); });
   const hits = raycaster.intersectObjects(targets, false);
   if (hits.length > 0) {
-    openLetter();
     pulseEnvelope();
+    // small delay for feel
+    setTimeout(() => openLetter(), 220);
   }
 }
 function pulseEnvelope() {
@@ -482,13 +498,15 @@ function animate() {
   if (!renderer || !scene || !camera || !deskGroup) return;
   const t = performance.now() * 0.001;
 
-  currentRotY += (targetRotY - currentRotY) * 0.08;
-  currentRotX += (targetRotX - currentRotX) * 0.08;
+  // Smooth camera/table rotation
+  currentRotY += (targetRotY - currentRotY) * 0.06;
+  currentRotX += (targetRotX - currentRotX) * 0.06;
   deskGroup.rotation.y = currentRotY;
   deskGroup.rotation.x = currentRotX;
 
-  if (!isDragging) targetRotY += 0.0008;
+  if (!isDragging) targetRotY += 0.0006;
 
+  // Candle flicker
   if (candleLight) {
     candleLight.intensity = 1.45 + Math.sin(t * 8) * 0.12 + Math.sin(t * 15.3) * 0.06;
     candleLight.position.x = -2.8 + Math.sin(t * 6) * 0.02;
@@ -506,12 +524,27 @@ function animate() {
     flameInner.position.x = -3.2 + Math.sin(t * 7) * 0.015;
   }
 
+  // Hover glow on envelope
+  const targetGlow = hoveredEnvelope ? 1 : 0;
+  hoverGlow += (targetGlow - hoverGlow) * 0.08;
+  if (envelopeGroup) {
+    envelopeGroup.traverse((obj) => {
+      if (obj.isMesh && obj.material && obj.material.emissive && obj.userData.clickable) {
+        obj.material.emissive.setHex(0xffe6b0);
+        obj.material.emissiveIntensity = hoverGlow * 0.18;
+      }
+    });
+  }
+
+  // Envelope motion
   if (envelopeGroup && envelopeGroup.userData.pulse > 0) {
-    envelopeGroup.userData.pulse -= 0.04;
+    envelopeGroup.userData.pulse -= 0.035;
     const p = envelopeGroup.userData.pulse;
-    envelopeGroup.position.y = 0.43 + Math.sin(p * Math.PI) * 0.12;
+    envelopeGroup.position.y = 0.43 + Math.sin(p * Math.PI) * 0.18;
+    envelopeGroup.rotation.z = Math.sin(p * Math.PI) * 0.03;
   } else if (envelopeGroup) {
-    envelopeGroup.position.y = 0.43 + Math.sin(t * 1.5) * 0.008;
+    envelopeGroup.position.y = 0.43 + Math.sin(t * 1.5) * 0.008 + hoverGlow * 0.03;
+    envelopeGroup.rotation.z = 0;
   }
 
   renderer.render(scene, camera);
