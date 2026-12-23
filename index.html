@@ -3,27 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Para os Melhores Amigos do Mundo</title>
-  <meta name="description" content="Uma carta de Natal para os melhores amigos do mundo." />
+  <title>Uma carta da Vicky</title>
+  <meta name="description" content="Uma carta de Natal da Vicky." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Press+Start+2P&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Fundo de partículas/neve suave -->
   <div class="snow" aria-hidden="true" id="snow"></div>
 
-  <!-- TELA DE ABERTURA / ENVELOPE -->
   <main>
     <section class="hero" id="inicio">
-      <p class="eyebrow">um presente de natal</p>
+      <p class="eyebrow">uma carta de natal</p>
       <h1 class="hero-title">
-        <span class="hero-title-top">Para os</span>
-        <span class="hero-title-main">Melhores Amigos</span>
-        <span class="hero-title-bottom">do mundo</span>
+        <span class="hero-title-top">para os meus</span>
+        <span class="hero-title-main">Senhores &amp; Senhoritas</span>
+        <span class="hero-title-bottom">favoritos</span>
       </h1>
-      <p class="hero-sub">Uma cartinha da Vicky, feita com carinho, pra guardar no coração.</p>
+      <p class="hero-sub">Tem uma coisinha aqui dentro... (prometo que é do coração).</p>
 
       <div class="envelope-wrap">
         <button class="envelope" id="openLetterBtn" aria-label="Abrir a carta" aria-expanded="false" aria-controls="carta">
@@ -45,153 +43,58 @@
       </div>
     </section>
 
-    <!-- A CARTA -->
     <section class="letter-section" id="carta" aria-hidden="true">
       <div class="letter-paper">
         <div class="paper-tape paper-tape-left"></div>
         <div class="paper-tape paper-tape-right"></div>
         <p class="letter-date">Natal de 2026</p>
-        <p class="letter-greeting">Meus senhores e senhoritas,</p>
+        <p class="letter-greeting">Oi, senhores e senhoritas,</p>
 
         <div class="letter-body">
           <p>
-            Eu fiquei pensando em como escrever isso sem parecer exagero... mas a verdade é que
-            não tem como diminuir. Eu sou muito grata por ter vocês na minha vida.
+            Eu sou a Vicky. E, bom... se você está lendo isso, provavelmente já sabe que eu sou a Vicky.
+            (Pontos pela observação, senhor(a) detetive.)
+          </p>
+          <p>
+            Eu tô mandando essa carta pra algumas pessoas muito especiais. Se você recebeu ela,
+            é porque você é uma das pessoas que me fazem não querer desistir de tudo.
+            E isso é grande. É muito grande.
           </p>
           <p>
             Senhor Sanduba, Senhorita Aiko, Senhorita Ivy, Senhor Guaxih, Senhor Kore, Senhor Ziboy
-            e Senhorita Ellyn: pode parecer simples, mas conhecer vocês no Minecraft foi uma das
-            coisas mais bonitas que já me aconteceu. O que começou ali virou um lugar seguro, leve
-            e importante pra mim.
+            e Senhorita Ellyn: eu simplesmente amo vocês de todo o meu coração.
           </p>
           <p>
-            Eu amo o jeito de cada um de vocês. Amo a presença, o carinho, as risadas, até as
-            bobeiras sérias que só a gente consegue ter. Com vocês, eu me sinto acolhida de um
-            jeito que nem sempre dá pra explicar. E olha... isso não é pouca coisa, não.
+            Os momentos que a gente passa junto são incríveis. Vocês foram o primeiro grupo de amigos
+            online que eu encontrei pessoalmente, e sinceramente eu não sei como eu estaria agora sem vocês.
+            Mesmo com algumas desavenças, cada momento é especial pra mim.
           </p>
           <p>
-            Obrigada por serem quem vocês são. Obrigada por me fazerem sentir parte de algo tão
-            especial. Eu admiro vocês mais do que consigo colocar em palavras, e tenho muito orgulho
-            de chamar vocês de meus amigos.
+            Eu queria me desculpar por não poder dar um presente de verdade. Mas eu espero que essa
+            simples carta consiga demonstrar, nem que seja um pouquinho, o quanto cada um de vocês é especial.
           </p>
           <p class="letter-highlight">
-            Vocês são importantes pra mim. Muito mais do que imaginam.
+            Muito obrigada por fazerem parte da minha vida.
           </p>
           <p>
-            Se algum dia bater dúvida, lembra disso: a Vicky aqui guarda cada um de vocês com
-            muito carinho. E eu sou grata, de verdade, por ter a sorte de caminhar com pessoas tão
-            incríveis do meu lado.
+            Vocês são importantes pra mim de um jeito que eu nem sempre consigo explicar direito.
+            Mas eu tô aqui, tentando, porque vocês merecem saber.
           </p>
         </div>
 
         <div class="letter-signature">
-          <p class="signature-closing">Com todo o meu carinho,</p>
+          <p class="signature-closing">Feliz Natal!!! &lt;3</p>
           <p class="signature-name">Vicky</p>
         </div>
       </div>
 
       <div class="scroll-cue">
-        <p>tem mais uma surpresa lá embaixo</p>
-        <div class="scroll-arrow">↓</div>
-      </div>
-    </section>
-
-    <!-- COISAS QUE EU AMO EM VOCÊS -->
-    <section class="memories-section" id="momentos">
-      <div class="section-heading">
-        <p class="eyebrow">do meu coração</p>
-        <h2 class="section-title">Coisas que eu amo em <span class="handwritten">vocês</span></h2>
-        <p class="section-sub">Não é sobre um momento só. É sobre quem vocês são pra mim, todo dia.</p>
-      </div>
-
-      <div class="memories-grid">
-        <article class="memory-card">
-          <div class="memory-icon">🤍</div>
-          <h3>O jeito de vocês</h3>
-          <p>Cada um tem um jeito único, e é exatamente isso que faz tudo ficar tão especial. Vocês deixam qualquer lugar mais leve.</p>
-        </article>
-        <article class="memory-card">
-          <div class="memory-icon">🫶</div>
-          <h3>O carinho</h3>
-          <p>Estar com vocês me faz bem de verdade. Tem cuidado, tem risada, tem parceria... e isso vale mais do que eu sei explicar.</p>
-        </article>
-        <article class="memory-card">
-          <div class="memory-icon">🌟</div>
-          <h3>A importância de vocês</h3>
-          <p>Senhor Sanduba, Senhorita Aiko, Senhorita Ivy, Senhor Guaxih, Senhor Kore, Senhor Ziboy e Senhorita Ellyn: vocês fazem falta quando não estão, e fazem diferença quando estão.</p>
-        </article>
-        <article class="memory-card">
-          <div class="memory-icon">🎁</div>
-          <h3>Minha gratidão</h3>
-          <p>Eu sou grata por ter vocês na minha vida. Não é "só amizade de jogo". É amizade de verdade, daquelas que a gente guarda com cuidado.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- MUNDO 3D -->
-    <section class="world-section" id="nosso-mundo">
-      <div class="section-heading">
-        <p class="eyebrow">uma surpresinha</p>
-        <h2 class="section-title">Nosso <span class="handwritten">mundinho</span></h2>
-        <p class="section-sub">Gire, explore e toque nos cristais flutuantes para revelar mensagens.</p>
-      </div>
-
-      <div class="world-container">
-        <div class="world-frame">
-          <div class="world-frame-top">
-            <span class="pixel-dot"></span>
-            <span class="world-frame-title">mundo_dos_amigos.jar</span>
-            <span class="pixel-dot"></span>
-          </div>
-          <div class="world-canvas-wrap" id="worldCanvasWrap">
-            <canvas id="worldCanvas"></canvas>
-            <div class="world-loading" id="worldLoading">
-              <div class="loading-blocks">
-                <span></span><span></span><span></span>
-              </div>
-              <p>Construindo o mundo...</p>
-            </div>
-            <div class="world-hint" id="worldHint">
-              <span>☝️ arraste para girar</span>
-              <span>✦ toque nos cristais</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="world-message" id="worldMessage" aria-live="polite">
-          <p class="world-message-label">mensagem do cristal</p>
-          <p class="world-message-text" id="worldMessageText">Toque em um cristal... a senhorita Vicky deixou um recadinho aqui. 💌</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- MENSAGEM FINAL -->
-    <section class="final-section" id="final">
-      <div class="final-card">
-        <div class="final-glow" aria-hidden="true"></div>
-        <p class="final-small">e no final de tudo...</p>
-        <h2 class="final-title">O melhor loot que eu já encontrei<br><span class="handwritten">foi ter vocês na minha vida.</span></h2>
-        <p class="final-text">
-          Meus senhores e senhoritas, obrigada por existirem do jeitinho de vocês.
-          Vocês são importantes, queridos e fazem a minha vida mais bonita só por estarem nela.
-          (E sim, eu fico meio boba quando falo de vocês.)
-        </p>
-        <div class="final-hearts" aria-hidden="true">
-          <span>♥</span><span>♥</span><span>♥</span>
-        </div>
-        <p class="final-sign">Feliz Natal, meus amigos. Com carinho, Vicky. 🎄</p>
-        <button class="replay-btn" id="replayBtn" type="button">↺ ver desde o começo</button>
+        <p>fim da carta (mas não do carinho)</p>
+        <div class="scroll-arrow">♥</div>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <p>Feito com carinho pela Vicky, para os melhores amigos do mundo.</p>
-    <p class="footer-small">Sanduba, Aiko, Ivy, Guaxih, Kore, Ziboy e Ellyn — obrigada por existirem. 🤍</p>
-  </footer>
-
-  <!-- Three.js (versão global para funcionar mesmo abrindo o arquivo localmente) -->
-  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
