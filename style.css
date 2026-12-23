@@ -363,13 +363,12 @@ p, h1, h2, h3 { margin: 0; }
 }
 
 .paper-body p {
-  font-family: "La Belle Aurore", "Caveat", cursive;
-  font-size: 26px;
-  line-height: 1.85;
+  font-family: "IM Fell English", "Cormorant Garamond", Georgia, serif;
+  font-size: 22px;
+  line-height: 1.95;
   color: #3d2d22;
   margin-bottom: 20px;
 }
-
 .paper-body p:last-child { margin-bottom: 0; }
 
 .ink-aside {
@@ -417,7 +416,7 @@ p, h1, h2, h3 { margin: 0; }
    ========================================== */
 @media (min-width: 700px) {
   .paper { padding: 64px 72px 58px; }
-  .paper-body p { font-size: 28px; }
+  .paper-body p { font-size: 24px; line-height: 1.95; }
 }
 
 @media (max-width: 700px) {
@@ -425,14 +424,14 @@ p, h1, h2, h3 { margin: 0; }
   .canvas-wrap { min-height: 280px; height: 78vw; max-height: 420px; }
   .masthead-sub { font-size: 18px; }
   .paper-greeting { font-size: 36px; }
-  .paper-body p { font-size: 22px; line-height: 1.8; margin-bottom: 16px; }
+  .paper-body p { font-size: 20px; line-height: 1.9; margin-bottom: 16px; }
   .paper-emphasis { font-size: 28px !important; }
   .paper-sign { font-size: 48px; }
 }
 
 @media (max-width: 420px) {
   .paper { padding: 44px 20px 38px; }
-  .paper-body p { font-size: 22px; }
+  .paper-body p { font-size: 20px; line-height: 1.9; }
   .bar-title { font-size: 16px; }
 }
 
@@ -460,7 +459,7 @@ p, h1, h2, h3 { margin: 0; }
   .paper { padding: 42px 18px 34px; }
   .paper-date { font-size: 14px; margin-bottom: 20px; }
   .paper-greeting { font-size: 34px; }
-  .paper-body p { font-size: 21px; line-height: 1.8; }
+  .paper-body p { font-size: 20px; line-height: 1.9; }
   .paper-emphasis { font-size: 25px !important; }
   .paper-sign { font-size: 44px; }
   .close-letter { width: 40px; height: 40px; margin-right: 0; }
