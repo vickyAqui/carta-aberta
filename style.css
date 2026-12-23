@@ -1,3 +1,442 @@
+/* ==========================================
+   BASE & THEME
+   ========================================== */
+:root {
+  --bg: #1a1714;
+  --bg-warm: #241f1a;
+  --paper: #f6f0e6;
+  --paper-2: #efe6d5;
+  --ink: #3b2f2a;
+  --ink-soft: #6a5a52;
+  --red: #c95f5a;
+  --red-deep: #a94a46;
+  --gold: #e6c88a;
+  --green: #6b9b5f;
+  --green-dark: #4f7a45;
+  --cream: #fffaf2;
+  --shadow: rgba(33, 24, 18, 0.18);
+  --radius: 18px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+  color: var(--paper);
+  background: var(--bg);
+  line-height: 1.6;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+img, canvas {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+p, h1, h2, h3 {
+  margin: 0;
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.9em;
+  background: rgba(255,255,255,0.08);
+  padding: 0.1em 0.4em;
+  border-radius: 4px;
+}
+
+/* Utility typography */
+.eyebrow {
+  font-family: "Press Start 2P", monospace;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 18px;
+  line-height: 1.8;
+}
+
+.handwritten {
+  font-family: "Caveat", cursive;
+  color: #f0b7a8;
+  font-weight: 700;
+  font-size: 1.25em;
+  line-height: 1;
+}
+
+.section-heading {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 40px;
+  padding: 0 24px;
+}
+
+.section-title {
+  font-size: clamp(28px, 6vw, 48px);
+  line-height: 1.15;
+  color: #fbf5ec;
+  margin-bottom: 16px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+}
+
+.section-sub {
+  font-size: 17px;
+  color: #d8cdc0;
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.75;
+}
+
+/* ==========================================
+   SNOW / AMBIENT BACKGROUND
+   ========================================== */
+.snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.snowflake {
+  position: absolute;
+  top: -20px;
+  color: rgba(255, 250, 242, 0.75);
+  font-size: 14px;
+  line-height: 1;
+  animation: fall linear forwards;
+  text-shadow: 0 0 6px rgba(255,255,255,0.25);
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-20px) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--flake-opacity, 0.6);
+  }
+  100% {
+    transform: translateY(110vh) translateX(var(--drift, 30px)) rotate(180deg);
+    opacity: 0.1;
+  }
+}
+
+/* ==========================================
+   HERO
+   ========================================== */
+.hero {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 60px 24px 40px;
+  background:
+    radial-gradient(ellipse 900px 500px at 50% 10%, rgba(230, 200, 138, 0.13), transparent 70%),
+    radial-gradient(ellipse 600px 400px at 20% 80%, rgba(107, 155, 95, 0.10), transparent 70%),
+    radial-gradient(ellipse 500px 300px at 80% 70%, rgba(201, 95, 90, 0.10), transparent 70%),
+    linear-gradient(180deg, #1e1a17 0%, #1a1714 40%, #201c18 100%);
+}
+
+.hero .eyebrow {
+  margin-bottom: 24px;
+}
+
+.hero-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 24px;
+}
+
+.hero-title-top {
+  font-size: clamp(16px, 3.5vw, 22px);
+  color: #d9cdc0;
+  font-weight: 400;
+  letter-spacing: 2px;
+  text-transform: lowercase;
+}
+
+.hero-title-main {
+  font-size: clamp(40px, 9vw, 84px);
+  line-height: 0.95;
+  font-weight: 600;
+  color: #fbf3e8;
+  letter-spacing: -1.5px;
+  text-shadow: 0 4px 30px rgba(0,0,0,0.25);
+}
+
+.hero-title-bottom {
+  font-family: "Caveat", cursive;
+  font-size: clamp(34px, 7vw, 64px);
+  color: #f0b7a8;
+  line-height: 1;
+  margin-top: 4px;
+  transform: rotate(-2deg);
+}
+
+.hero-sub {
+  font-size: 18px;
+  color: #d6cabb;
+  max-width: 420px;
+  margin: 0 auto 30px;
+  line-height: 1.7;
+}
+
+/* ==========================================
+   ENVELOPE
+   ========================================== */
+.envelope-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.envelope {
+  position: relative;
+  width: min(320px, 78vw);
+  height: 210px;
+  margin: 20px auto 10px;
+  transform-style: preserve-3d;
+  transition: transform 0.35s ease;
+}
+
+.envelope:hover {
+  transform: translateY(-6px) scale(1.01);
+}
+
+.envelope:active {
+  transform: translateY(-2px) scale(0.995);
+}
+
+.envelope:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 8px;
+  border-radius: 8px;
+}
+
+.envelope-shadow {
+  position: absolute;
+  bottom: -18px;
+  left: 10%;
+  width: 80%;
+  height: 30px;
+  background: radial-gradient(ellipse at center, rgba(0,0,0,0.35), transparent 70%);
+  filter: blur(6px);
+  transition: all 0.35s ease;
+}
+
+.envelope:hover .envelope-shadow {
+  transform: scaleX(1.08);
+  opacity: 0.8;
+}
+
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #d9b8a8 0%, #cfa99a 100%);
+  border-radius: 6px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+.envelope-letter-peek {
+  position: absolute;
+  left: 10%;
+  top: 12%;
+  width: 80%;
+  height: 75%;
+  background: linear-gradient(180deg, #fffaf2, #f3eadc);
+  border-radius: 4px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 28px;
+}
+
+.peek-lines {
+  width: 60%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.peek-lines span {
+  display: block;
+  height: 3px;
+  background: #e6d9c9;
+  border-radius: 2px;
+}
+.peek-lines span:nth-child(2) { width: 80%; }
+.peek-lines span:nth-child(3) { width: 55%; }
+
+.peek-heart {
+  margin-top: 14px;
+  font-size: 22px;
+  color: #d88a86;
+}
+
+.envelope-front {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.envelope-front::before,
+.envelope-front::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 0;
+  height: 0;
+}
+
+.envelope-front::before {
+  left: 0;
+  border-left: min(160px, 39vw) solid #e7cfc1;
+  border-right: min(160px, 39vw) solid transparent;
+  border-top: 105px solid transparent;
+  border-bottom: 105px solid #e7cfc1;
+}
+
+.envelope-front::after {
+  right: 0;
+  border-right: min(160px, 39vw) solid #debfb0;
+  border-left: min(160px, 39vw) solid transparent;
+  border-top: 105px solid transparent;
+  border-bottom: 105px solid #debfb0;
+}
+
+.envelope-front {
+  background:
+    linear-gradient(to top, #e2c7b8 0%, #e2c7b8 100%) bottom / 100% 52% no-repeat;
+}
+.envelope-front::before,
+.envelope-front::after {
+  z-index: 2;
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 5;
+  transform-origin: top center;
+  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1), z-index 0s 0.35s;
+}
+
+.envelope-flap::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: min(160px, 39vw) solid transparent;
+  border-right: min(160px, 39vw) solid transparent;
+  border-top: 118px solid #cfa797;
+  filter: drop-shadow(0 2px 2px rgba(0,0,0,0.08));
+}
+
+.envelope-seal {
+  position: absolute;
+  top: 86px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 46px;
+  height: 46px;
+  background: radial-gradient(circle at 35% 35%, #d96d68, #b54c48);
+  border-radius: 50%;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.25), inset 0 1px 2px rgba(255,255,255,0.25);
+  transition: transform 0.5s ease, opacity 0.4s ease;
+}
+
+.seal-pixel {
+  color: #f6d9d7;
+  font-size: 18px;
+  line-height: 1;
+  margin-top: 2px;
+}
+
+/* Open state */
+.envelope.open .envelope-flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.envelope.open .envelope-seal {
+  opacity: 0;
+  transform: translateX(-50%) scale(0.5);
+}
+
+.envelope.open .envelope-letter-peek {
+  transform: translateY(-72px);
+}
+
+.tap-hint {
+  margin-top: 18px;
+  font-size: 15px;
+  color: #d6c8b8;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  min-height: 24px;
+}
+
+.tap-hint.hidden {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.tap-icon {
+  display: inline-block;
+  animation: nudge 1.8s ease-in-out infinite;
+}
+
+@keyframes nudge {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
 
 /* ==========================================
    LETTER SECTION
