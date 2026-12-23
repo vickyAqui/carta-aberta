@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para os Melhores Amigos do Mundo</title>
+  <meta name="description" content="Uma carta de Natal para os melhores amigos do mundo." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Press+Start+2P&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Fundo de partículas/neve suave -->
+  <div class="snow" aria-hidden="true" id="snow"></div>
+
+  <!-- TELA DE ABERTURA / ENVELOPE -->
+  <main>
+    <section class="hero" id="inicio">
+      <p class="eyebrow">um presente de natal</p>
+      <h1 class="hero-title">
+        <span class="hero-title-top">Para os</span>
+        <span class="hero-title-main">Melhores Amigos</span>
+        <span class="hero-title-bottom">do mundo</span>
+      </h1>
+      <p class="hero-sub">Uma cartinha feita com carinho, pra guardar no coração.</p>
+
+      <div class="envelope-wrap">
+        <button class="envelope" id="openLetterBtn" aria-label="Abrir a carta" aria-expanded="false" aria-controls="carta">
+          <div class="envelope-shadow"></div>
+          <div class="envelope-back"></div>
+          <div class="envelope-letter-peek">
+            <div class="peek-lines">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="peek-heart">♥</div>
+          </div>
+          <div class="envelope-front"></div>
+          <div class="envelope-flap"></div>
+          <div class="envelope-seal">
+            <span class="seal-pixel">❤</span>
+          </div>
+        </button>
+        <p class="tap-hint" id="tapHint"><span class="tap-icon">✉</span> Toque no envelope para abrir</p>
+      </div>
+    </section>
+
+    <!-- A CARTA -->
+    <section class="letter-section" id="carta" aria-hidden="true">
+      <div class="letter-paper">
+        <div class="paper-tape paper-tape-left"></div>
+        <div class="paper-tape paper-tape-right"></div>
+        <p class="letter-date">Natal de 2026</p>
+        <p class="letter-greeting">Meus amigos,</p>
+
+        <!--
+          PERSONALIZE AQUI:
+          Troque o texto abaixo pela sua mensagem.
+          Você pode falar de momentos específicos, piadas internas e o que cada um significa pra você.
+        -->
+        <div class="letter-body">
+          <p>
+            Se eu tivesse que explicar o que vocês significam pra mim, eu acho que nenhuma palavra
+            seria suficiente. Mas hoje eu queria tentar.
+          </p>
+          <p>
+            Vocês não são só a galera com quem eu jogo Minecraft. Vocês são o lugar onde eu posso
+            ser eu mesmo. São as risadas que aparecem do nada, as conversas que viram madrugada,
+            as aventuras que começam simples e viram histórias que a gente vai lembrar pra sempre.
+          </p>
+          <p>
+            Em cada mundo que a gente construiu junto, teve um pedacinho da nossa amizade ali:
+            cada casa, cada exploração, cada caos, cada vitória e até cada vez que deu tudo errado
+            e a gente riu mesmo assim.
+          </p>
+          <p>
+            Obrigado por estarem comigo nos dias bons e, principalmente, nos dias difíceis.
+            Obrigado por cada partida, cada mensagem, cada "entra aí" e cada momento que fez a
+            vida ficar mais leve.
+          </p>
+          <p class="letter-highlight">
+            Vocês são um dos presentes mais bonitos que a vida me deu.
+          </p>
+          <p>
+            Que este Natal lembre a gente do que realmente importa: ter pessoas incríveis pra
+            compartilhar a jornada. E que a nossa história continue por muitos e muitos capítulos.
+          </p>
+        </div>
+
+        <div class="letter-signature">
+          <p class="signature-closing">Com todo o meu carinho,</p>
+          <p class="signature-name">[Seu nome aqui]</p>
+        </div>
+      </div>
+
+      <div class="scroll-cue">
+        <p>tem mais uma surpresa lá embaixo</p>
+        <div class="scroll-arrow">↓</div>
+      </div>
+    </section>
+
+    <!-- MOMENTOS / MEMÓRIAS -->
+    <section class="memories-section" id="momentos">
+      <div class="section-heading">
+        <p class="eyebrow">nossas aventuras</p>
+        <h2 class="section-title">Momentos que viraram <span class="handwritten">tesouro</span></h2>
+        <p class="section-sub">Algumas lembranças que eu guardo com carinho. (Você pode editar essas cartas com as suas próprias histórias!)</p>
+      </div>
+
+      <div class="memories-grid">
+        <!-- PERSONALIZE: troque os textos e emojis de cada memória -->
+        <article class="memory-card">
+          <div class="memory-icon">⛏️</div>
+          <h3>O primeiro mundo</h3>
+          <p>Aquele começo meio perdido, todo mundo junto, sem saber muito o que fazer... mas já sendo incrível só por estarmos ali.</p>
+        </article>
+        <article class="memory-card">
+          <div class="memory-icon">🏠</div>
+          <h3>Nossa base</h3>
+          <p>Cada bloco colocado, cada ideia maluca, cada detalhe. Construir com vocês sempre foi mais do que construir no jogo.</p>
+        </article>
+        <article class="memory-card">
+          <div class="memory-icon">🔥</div>
+          <h3>O caos</h3>
+          <p>As risadas, os sustos, as trapalhadas e os momentos em que tudo dava errado... e mesmo assim virava a melhor parte do dia.</p>
+        </article>
+        <article class="memory-card">
+          <div class="memory-icon">🌙</div>
+          <h3>As madrugadas</h3>
+          <p>Quando a conversa ia longe, o tempo passava rápido e a gente percebia que amizade de verdade é isso: querer ficar mais um pouco.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- MUNDO 3D -->
+    <section class="world-section" id="nosso-mundo">
+      <div class="section-heading">
+        <p class="eyebrow">uma surpresinha</p>
+        <h2 class="section-title">Nosso <span class="handwritten">mundinho</span></h2>
+        <p class="section-sub">Gire, explore e toque nos cristais flutuantes para revelar mensagens.</p>
+      </div>
+
+      <div class="world-container">
+        <div class="world-frame">
+          <div class="world-frame-top">
+            <span class="pixel-dot"></span>
+            <span class="world-frame-title">mundo_dos_amigos.jar</span>
+            <span class="pixel-dot"></span>
+          </div>
+          <div class="world-canvas-wrap" id="worldCanvasWrap">
+            <canvas id="worldCanvas"></canvas>
+            <div class="world-loading" id="worldLoading">
+              <div class="loading-blocks">
+                <span></span><span></span><span></span>
+              </div>
+              <p>Construindo o mundo...</p>
+            </div>
+            <div class="world-hint" id="worldHint">
+              <span>☝️ arraste para girar</span>
+              <span>✦ toque nos cristais</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="world-message" id="worldMessage" aria-live="polite">
+          <p class="world-message-label">mensagem do cristal</p>
+          <p class="world-message-text" id="worldMessageText">Toque em um cristal para ler uma mensagem especial.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MENSAGEM FINAL -->
+    <section class="final-section" id="final">
+      <div class="final-card">
+        <div class="final-glow" aria-hidden="true"></div>
+        <p class="final-small">e no final de tudo...</p>
+        <h2 class="final-title">O melhor loot que eu já encontrei<br><span class="handwritten">foi a amizade de vocês.</span></h2>
+        <p class="final-text">
+          Não importa em qual mundo a gente esteja, o que importa é que a gente esteja junto.
+          Obrigado por serem minha equipe, meu abrigo e minha alegria.
+        </p>
+        <div class="final-hearts" aria-hidden="true">
+          <span>♥</span><span>♥</span><span>♥</span>
+        </div>
+        <p class="final-sign">Feliz Natal, meus melhores amigos. 🎄</p>
+        <button class="replay-btn" id="replayBtn" type="button">↺ ver desde o começo</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Feito com carinho para os melhores amigos do mundo.</p>
+    <p class="footer-small">Dica: edite o arquivo <code>index.html</code> para personalizar os nomes e mensagens.</p>
+  </footer>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
