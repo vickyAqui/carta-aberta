@@ -44,7 +44,7 @@ function openLetter() {
   overlay.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
   const note = document.getElementById('sceneNote');
-  if (note) note.textContent = 'A carta foi aberta. (Você pode fechar e abrir de novo quando quiser.)';
+  if (note) note.textContent = 'pode fechar e abrir de novo quando quiser.';
 }
 
 function closeLetter() {

@@ -469,3 +469,33 @@ p, h1, h2, h3 { margin: 0; }
   .masthead-title { font-size: 29px; }
   .paper-body p { font-size: 20px; }
 }
+
+/* less "polished/AI" feel */
+.scene-page {
+  background:
+    radial-gradient(ellipse 700px 400px at 50% 0%, rgba(201, 168, 106, 0.10), transparent 70%),
+    linear-gradient(180deg, #2b1d14 0%, #231812 100%);
+}
+.desk-frame {
+  box-shadow: 0 0 0 2px #5a412b, 0 12px 30px rgba(0,0,0,0.38);
+}
+.desk-frame-bar {
+  background: #5a412d;
+  border-bottom: 1px solid #7a5e45;
+}
+.masthead-small {
+  letter-spacing: 2px;
+  text-transform: none;
+  font-style: italic;
+}
+.masthead-title {
+  font-size: clamp(30px, 6vw, 54px);
+}
+.masthead-sub {
+  font-style: normal;
+  color: #d6c8b2;
+}
+.scene-note {
+  color: #cfc0a8;
+  font-size: 15px;
+}
