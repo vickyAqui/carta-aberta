@@ -1,51 +1,30 @@
-
-/* ---------- Helpers ---------- */
-function makeBox(w, h, d, color, x, y, z) {
-  const geo = new THREE.BoxGeometry(w, h, d);
-  const mat = new THREE.MeshLambertMaterial({ color });
-  const mesh = new THREE.Mesh(geo, mat);
-  mesh.position.set(x, y, z);
-  return mesh;
-}
-
-/* ---------- Island ---------- */
-function buildIsland() {
-  // Ground layers (Minecraft-like floating island)
-  const grassColor = 0x6da85f;
-  const dirtColor = 0x7a5a42;
-  const stoneColor = 0x8b8b8b;
-
-  // Top grass layer (5x5)
-  for (let x = -2; x <= 2; x++) {
-    for (let z = -2; z <= 2; z++) {
-      // round the corners a bit by skipping some
-      const isCorner = Math.abs(x) === 2 && Math.abs(z) === 2;
-      if (isCorner) continue;
-      islandGroup.add(makeBox(1, 0.35, 1, grassColor, x, 0, z));
-      islandGroup.add(makeBox(1, 0.7, 1, dirtColor, x, -0.525, z));
-    }
+/* ==========================================
+   PERSONALIZE SUAS MENSAGENS AQUI
+   ==========================================
+   Edite os textos dos cristais do mundo 3D.
+*/
+const CRYSTAL_MESSAGES = [
+  {
+    title: 'Para vocês',
+    text: 'Senhor Sanduba, Senhorita Aiko, Senhorita Ivy, Senhor Guaxih, Senhor Kore, Senhor Ziboy e Senhorita Ellyn... eu sou muito grata por ter vocês na minha vida.'
+  },
+  {
+    title: 'Do jeitinho de vocês',
+    text: 'Cada um de vocês tem um lugar especial no meu coração. Não é igual, não é trocável, não é "qualquer amizade". É de verdade.'
+  },
+  {
+    title: 'Uma coisa séria (quase)',
+    text: 'Eu brinco, eu falo besteira, mas falando sério: vocês são importantes pra caramba pra mim. E eu espero que nunca esqueçam disso.'
+  },
+  {
+    title: 'Obrigada por estarem aqui',
+    text: 'Ter vocês por perto deixa meus dias mais leves. Só de saber que vocês existem na minha vida, eu já me sinto sortuda.'
+  },
+  {
+    title: 'Da Vicky, com carinho',
+    text: 'Se eu pudesse embrulhar em um presente o quanto vocês significam pra mim, ainda ia faltar papel. Obrigada por serem meus amigos. 💗'
   }
-
-  // Second dirt layer (smaller)
-  for (let x = -1; x <= 1; x++) {
-    for (let z = -1; z <= 1; z++) {
-      islandGroup.add(makeBox(1, 0.7, 1, dirtColor, x, -1.225, z));
-    }
-  }
-
-  // Bottom stone point
-  for (let x = -1; x <= 0; x++) {
-    for (let z = -1; z <= 0; z++) {
-      islandGroup.add(makeBox(1, 0.6, 1, stoneColor, x + 0.5, -1.85, z + 0.5));
-    }
-  }
-  islandGroup.add(makeBox(0.8, 0.7, 0.8, stoneColor, 0, -2.45, 0));
-
-  // A few grass tufts (small cubes)
-  const tuftColor = 0x7fc46a;
-  const tufts = [
-    [-1.6, 0.3, -0.8], [1.7, 0.3, 0.6], [0.6, 0.3, -1.7], [-0.4, 0.3, 1.7]
-  ];
+];
   tufts.forEach(([x, y, z]) => {
     const tuft = makeBox(0.2, 0.25, 0.2, tuftColor, x, y, z);
     islandGroup.add(tuft);
