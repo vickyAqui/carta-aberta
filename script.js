@@ -15,7 +15,6 @@ let currentRotX = -0.25;
 let hintHidden = false;
 let animId = null;
 let candleLight = null;
-let opened = false;
 
 function init() {
   setupLetterUI();
@@ -31,6 +30,8 @@ function setupLetterUI() {
       if (e.target === overlay) closeLetter();
     });
   }
+  const fallback = document.getElementById('openLetterFallback');
+  if (fallback) fallback.addEventListener('click', openLetter);
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closeLetter();
   });
@@ -42,7 +43,6 @@ function openLetter() {
   overlay.classList.add('open');
   overlay.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
-  // small pulse on note
   const note = document.getElementById('sceneNote');
   if (note) note.textContent = 'A carta foi aberta. (Você pode fechar e abrir de novo quando quiser.)';
 }
@@ -55,6 +55,59 @@ function closeLetter() {
   document.body.style.overflow = '';
 }
 
+function makeTexture(drawFn, w, h) {
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  const ctx = c.getContext('2d');
+  drawFn(ctx, w, h);
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  return tex;
+}
+
+function woodTexture(repeatX, repeatY) {
+  const tex = makeTexture((ctx, w, h) => {
+    ctx.fillStyle = '#6a4a31';
+    ctx.fillRect(0,0,w,h);
+    for (let i = 0; i < 120; i++) {
+      const x = Math.random() * w;
+      const y = Math.random() * h;
+      const rw = 20 + Math.random() * 80;
+      const rh = 2 + Math.random() * 6;
+      ctx.fillStyle = `rgba(${40+Math.random()*30}, ${25+Math.random()*20}, ${10+Math.random()*10}, ${0.08+Math.random()*0.12})`;
+      ctx.fillRect(x, y, rw, rh);
+    }
+    for (let i = 0; i < 18; i++) {
+      ctx.strokeStyle = `rgba(30,18,10,${0.08+Math.random()*0.08})`;
+      ctx.lineWidth = 1 + Math.random() * 2;
+      ctx.beginPath();
+      const y = Math.random() * h;
+      ctx.moveTo(0, y);
+      ctx.bezierCurveTo(w*0.3, y+Math.random()*10-5, w*0.7, y+Math.random()*10-5, w, y+Math.random()*8-4);
+      ctx.stroke();
+    }
+  }, 256, 256);
+  tex.repeat.set(repeatX, repeatY);
+  return tex;
+}
+
+function paperTexture() {
+  return makeTexture((ctx, w, h) => {
+    ctx.fillStyle = '#dccba6';
+    ctx.fillRect(0,0,w,h);
+    for (let i = 0; i < 1800; i++) {
+      const x = Math.random()*w, y = Math.random()*h;
+      const shade = 160 + Math.random()*60;
+      ctx.fillStyle = `rgba(${shade}, ${shade-25}, ${shade-60}, ${0.04+Math.random()*0.05})`;
+      ctx.fillRect(x,y,1.5,1.5);
+    }
+    ctx.strokeStyle = 'rgba(120,80,40,0.15)';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(10,10,w-20,h-20);
+  }, 256, 192);
+}
+
 function initScene() {
   canvas = document.getElementById('sceneCanvas');
   wrap = document.getElementById('canvasWrap');
@@ -63,7 +116,7 @@ function initScene() {
   if (!canvas || !wrap) return;
 
   if (typeof THREE === 'undefined') {
-    if (loading) loading.innerHTML = '<p style="font-size:18px;padding:20px;text-align:center;">A cena 3D precisa de internet para carregar.<br>Mas você ainda pode ler a carta abaixo.</p>';
+    if (loading) loading.innerHTML = '<p style="font-size:18px;padding:20px;text-align:center;">A cena 3D precisa de internet para carregar.</p>';
     showFallbackLetterButton();
     return;
   }
@@ -76,22 +129,20 @@ function initScene() {
     renderer.outputColorSpace = THREE.SRGBColorSpace;
 
     scene = new THREE.Scene();
-    scene.fog = new THREE.Fog(0x3a2a1f, 10, 28);
+    scene.fog = new THREE.Fog(0x3a2a1f, 10, 26);
 
-    const aspect = wrap.clientWidth / wrap.clientHeight;
-    camera = new THREE.PerspectiveCamera(42, aspect, 0.1, 100);
-    camera.position.set(0, 6.2, 8.5);
-    camera.lookAt(0, 0.2, 0);
+    camera = new THREE.PerspectiveCamera(42, wrap.clientWidth / wrap.clientHeight, 0.1, 100);
+    setCameraForSize();
+    camera.lookAt(0, 0.25, 0.1);
 
-    // Lights (warm candle-like)
     const ambient = new THREE.AmbientLight(0xffe6c2, 0.55);
     scene.add(ambient);
 
-    const key = new THREE.DirectionalLight(0xffd9a8, 0.85);
+    const key = new THREE.DirectionalLight(0xffd9a8, 0.9);
     key.position.set(4, 8, 5);
     scene.add(key);
 
-    candleLight = new THREE.PointLight(0xffb86a, 1.6, 18);
+    candleLight = new THREE.PointLight(0xffb86a, 1.8, 18);
     candleLight.position.set(-2.8, 3.5, 1.2);
     scene.add(candleLight);
 
@@ -119,169 +170,237 @@ function initScene() {
   }
 }
 
+function setCameraForSize() {
+  if (!camera || !wrap) return;
+  const aspect = wrap.clientWidth / wrap.clientHeight;
+  if (aspect < 0.8) {
+    camera.position.set(0, 7.2, 9.8);
+    camera.fov = 46;
+  } else if (aspect < 1.1) {
+    camera.position.set(0, 6.8, 9.0);
+    camera.fov = 44;
+  } else {
+    camera.position.set(0, 6.2, 8.5);
+    camera.fov = 42;
+  }
+  camera.updateProjectionMatrix();
+  camera.lookAt(0, 0.25, 0.1);
+}
+
 function showFallbackLetterButton() {
-  const note = document.getElementById('sceneNote');
   const wrapEl = document.getElementById('canvasWrap');
   if (wrapEl) {
-    wrapEl.style.display = 'flex';
-    wrapEl.style.alignItems = 'center';
-    wrapEl.style.justifyContent = 'center';
-    wrapEl.innerHTML = '<button id="fallbackOpen" style="padding:16px 24px;background:#6a4d35;color:#f3e6c9;border:1px solid #c9a86a;border-radius:6px;font-family:Georgia,serif;font-size:20px;cursor:pointer;">Abrir a carta</button>';
+    wrapEl.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100%;padding:24px;"><button id="fallbackOpen" style="padding:16px 24px;background:#6a4d35;color:#f3e6c9;border:1px solid #c9a86a;border-radius:6px;font-family:Georgia,serif;font-size:20px;cursor:pointer;">Abrir a carta</button></div>';
     const btn = document.getElementById('fallbackOpen');
     if (btn) btn.addEventListener('click', openLetter);
   }
-  if (note) note.textContent = 'Toque no botão para abrir a carta.';
 }
 
-function box(w, h, d, color, x, y, z) {
-  const geo = new THREE.BoxGeometry(w, h, d);
-  const mat = new THREE.MeshStandardMaterial({ color, roughness: 0.85, metalness: 0.05 });
-  const mesh = new THREE.Mesh(geo, mat);
-  mesh.position.set(x, y, z);
+function mat(color, rough=0.85, metal=0.05) {
+  return new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal });
+}
+function box(w,h,d, material, x,y,z, rx=0,ry=0,rz=0) {
+  const geo = new THREE.BoxGeometry(w,h,d);
+  const mesh = new THREE.Mesh(geo, material);
+  mesh.position.set(x,y,z);
+  mesh.rotation.set(rx,ry,rz);
   return mesh;
 }
-
-function cyl(rt, rb, h, seg, color, x, y, z) {
-  const geo = new THREE.CylinderGeometry(rt, rb, h, seg);
-  const mat = new THREE.MeshStandardMaterial({ color, roughness: 0.7, metalness: 0.1 });
-  const mesh = new THREE.Mesh(geo, mat);
-  mesh.position.set(x, y, z);
+function cyl(rt,rb,h,seg, material, x,y,z) {
+  const geo = new THREE.CylinderGeometry(rt,rb,h,seg);
+  const mesh = new THREE.Mesh(geo, material);
+  mesh.position.set(x,y,z);
   return mesh;
 }
 
 function buildDesk() {
+  const wTex = woodTexture(2.5, 2);
+  const topMat = new THREE.MeshStandardMaterial({ map: wTex, roughness: 0.82, metalness: 0.04, color: 0xb8895a });
+
   // Table top
-  const top = box(10, 0.45, 7, 0x6b4a32, 0, 0, 0);
+  const top = box(10.5, 0.45, 7.2, topMat, 0, 0, 0);
   deskGroup.add(top);
 
-  // Wood planks detail (slightly different strips)
-  for (let i = -2; i <= 2; i++) {
-    const plank = box(1.9, 0.06, 6.95, i % 2 === 0 ? 0x7a563a : 0x63422d, i * 2, 0.24, 0);
-    deskGroup.add(plank);
-  }
+  // Edge trim
+  const trimMat = mat(0x4a3323, 0.9, 0.03);
+  deskGroup.add(box(10.7, 0.12, 0.2, trimMat, 0, -0.18, 3.6));
+  deskGroup.add(box(10.7, 0.12, 0.2, trimMat, 0, -0.18, -3.6));
+  deskGroup.add(box(0.2, 0.12, 7.2, trimMat, 5.25, -0.18, 0));
+  deskGroup.add(box(0.2, 0.12, 7.2, trimMat, -5.25, -0.18, 0));
 
   // Legs
-  const legPositions = [[-4.4, -1.6, -2.9], [4.4, -1.6, -2.9], [-4.4, -1.6, 2.9], [4.4, -1.6, 2.9]];
-  legPositions.forEach(([x,y,z]) => {
-    deskGroup.add(box(0.45, 2.8, 0.45, 0x4a3325, x, y, z));
+  const legMat = mat(0x4a3325, 0.9, 0.03);
+  [[-4.7, -1.7, -3.0],[4.7,-1.7,-3.0],[-4.7,-1.7,3.0],[4.7,-1.7,3.0]].forEach(([x,y,z]) => {
+    deskGroup.add(box(0.5, 2.9, 0.5, legMat, x,y,z));
   });
 
-  // A darker mat/rug on table
-  const matGeo = new THREE.BoxGeometry(5.8, 0.03, 4.2);
-  const matMat = new THREE.MeshStandardMaterial({ color: 0x4a2f27, roughness: 0.95, metalness: 0.02 });
-  const mat = new THREE.Mesh(matGeo, matMat);
-  mat.position.set(0, 0.28, 0.1);
-  deskGroup.add(mat);
+  // Leather mat
+  const matMat = mat(0x4a2f27, 0.96, 0.02);
+  const deskMat = box(6.2, 0.04, 4.4, matMat, 0.1, 0.25, 0.1);
+  deskGroup.add(deskMat);
+  const matBorder = mat(0x6a4638, 0.9, 0.03);
+  deskGroup.add(box(6.25, 0.015, 0.08, matBorder, 0.1, 0.275, 2.3));
+  deskGroup.add(box(6.25, 0.015, 0.08, matBorder, 0.1, 0.275, -2.1));
 }
 
 function buildEnvelope() {
   envelopeGroup = new THREE.Group();
-  envelopeGroup.position.set(0.3, 0.42, 0.2);
-  envelopeGroup.rotation.y = -0.18;
+  envelopeGroup.position.set(0.2, 0.43, 0.35);
+  envelopeGroup.rotation.y = -0.2;
 
-  // Envelope body
-  const bodyGeo = new THREE.BoxGeometry(2.6, 0.08, 1.7);
-  const bodyMat = new THREE.MeshStandardMaterial({ color: 0xd8c7a1, roughness: 0.9, metalness: 0.02 });
-  const body = new THREE.Mesh(bodyGeo, bodyMat);
-  body.position.set(0, 0, 0);
+  const pTex = paperTexture();
+  const envMat = new THREE.MeshStandardMaterial({ map: pTex, roughness: 0.92, metalness: 0.02, color: 0xe8d9bc });
+  const envDark = mat(0xcdb88f, 0.92, 0.02);
+  const envLine = mat(0xb79d72, 0.9, 0.02);
+
+  // Main body
+  const body = box(2.8, 0.08, 1.85, envMat, 0, 0, 0);
   envelopeGroup.add(body);
 
-  // Flap (triangle-ish using a thin rotated box / plane)
+  // Back flap (top triangle look)
   const flapGeo = new THREE.BufferGeometry();
-  const vertices = new Float32Array([
-    -1.3, 0.041, -0.85,
-     1.3, 0.041, -0.85,
-     0.0, 0.041, 0.25
+  const v = new Float32Array([
+    -1.4, 0.041, -0.925,
+     1.4, 0.041, -0.925,
+     0.0, 0.041, 0.35
   ]);
-  flapGeo.setAttribute('position', new THREE.BufferAttribute(vertices, 3));
+  flapGeo.setAttribute('position', new THREE.BufferAttribute(v, 3));
   flapGeo.computeVertexNormals();
-  const flapMat = new THREE.MeshStandardMaterial({ color: 0xcdb88f, roughness: 0.9, metalness: 0.02, side: THREE.DoubleSide });
-  const flap = new THREE.Mesh(flapGeo, flapMat);
+  const flap = new THREE.Mesh(flapGeo, new THREE.MeshStandardMaterial({ color: 0xd6c39f, roughness: 0.92, metalness: 0.02, side: THREE.DoubleSide }));
   envelopeGroup.add(flap);
 
-  // Border lines suggestion
-  const borderMat = new THREE.MeshStandardMaterial({ color: 0xb79d72, roughness: 0.9 });
-  const b1 = new THREE.Mesh(new THREE.BoxGeometry(2.55, 0.01, 0.03), borderMat); b1.position.set(0,0.045,0.82); envelopeGroup.add(b1);
-  const b2 = new THREE.Mesh(new THREE.BoxGeometry(2.55, 0.01, 0.03), borderMat); b2.position.set(0,0.045,-0.82); envelopeGroup.add(b2);
-  const b3 = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.01, 1.66), borderMat); b3.position.set(1.28,0.045,0); envelopeGroup.add(b3);
-  const b4 = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.01, 1.66), borderMat); b4.position.set(-1.28,0.045,0); envelopeGroup.add(b4);
+  // Side fold lines
+  const line1 = box(0.03, 0.01, 1.2, envLine, -0.95, 0.045, -0.25); line1.rotation.y = 0.72; envelopeGroup.add(line1);
+  const line2 = box(0.03, 0.01, 1.2, envLine, 0.95, 0.045, -0.25); line2.rotation.y = -0.72; envelopeGroup.add(line2);
+
+  // Border
+  envelopeGroup.add(box(2.75, 0.01, 0.03, envLine, 0,0.045,0.9));
+  envelopeGroup.add(box(2.75, 0.01, 0.03, envLine, 0,0.045,-0.9));
+  envelopeGroup.add(box(0.03, 0.01, 1.82, envLine, 1.38,0.045,0));
+  envelopeGroup.add(box(0.03, 0.01, 1.82, envLine, -1.38,0.045,0));
+
+  // Inner letter peeking slightly
+  const letterSheet = box(2.4, 0.015, 1.45, mat(0xf0e6cf, 0.95, 0.01), 0, 0.05, 0.05);
+  envelopeGroup.add(letterSheet);
+  // fake writing lines
+  for (let i=0;i<5;i++) {
+    const lw = 1.2 - i*0.12;
+    const line = box(lw, 0.005, 0.03, mat(0x8a7665, 0.9, 0), -0.2 + (1.2-lw)/2, 0.062, -0.35 + i*0.18);
+    envelopeGroup.add(line);
+  }
 
   // Wax seal
-  const sealGeo = new THREE.CylinderGeometry(0.22, 0.22, 0.06, 20);
-  const sealMat = new THREE.MeshStandardMaterial({ color: 0x8b2f2a, roughness: 0.5, metalness: 0.1 });
-  const seal = new THREE.Mesh(sealGeo, sealMat);
-  seal.position.set(0, 0.06, -0.15);
+  const seal = cyl(0.26, 0.26, 0.07, 24, mat(0x8b2f2a, 0.45, 0.08), 0, 0.07, -0.12);
   envelopeGroup.add(seal);
+  const sealInner = cyl(0.16, 0.18, 0.03, 20, mat(0xa03a33, 0.4, 0.1), 0, 0.11, -0.12);
+  envelopeGroup.add(sealInner);
+  // seal highlight ring
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.025, 10, 28), mat(0x7a2420, 0.5, 0.05));
+  ring.rotation.x = Math.PI/2;
+  ring.position.set(0, 0.11, -0.12);
+  envelopeGroup.add(ring);
 
-  // Seal center bump
-  const seal2 = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.14, 0.03, 16), new THREE.MeshStandardMaterial({ color: 0xa03a33, roughness: 0.45 }));
-  seal2.position.set(0, 0.095, -0.15);
-  envelopeGroup.add(seal2);
-
-  // Make envelope clickable by tagging meshes
-  envelopeGroup.traverse((obj) => { obj.userData.clickable = true; });
-  // Also a simple invisible hit box for easier tapping
-  const hit = new THREE.Mesh(
-    new THREE.BoxGeometry(2.8, 0.4, 1.9),
-    new THREE.MeshBasicMaterial({ visible: false })
-  );
-  hit.position.set(0, 0.1, 0);
+  // Hit box for easy tapping
+  const hit = new THREE.Mesh(new THREE.BoxGeometry(3.0, 0.7, 2.1), new THREE.MeshBasicMaterial({ visible: false }));
+  hit.position.set(0, 0.15, 0);
   hit.userData.clickable = true;
   envelopeGroup.add(hit);
+  envelopeGroup.traverse((obj) => { obj.userData.clickable = true; });
 
   deskGroup.add(envelopeGroup);
 }
 
 function buildDecorations() {
-  // Ink bottle
-  const bottle = cyl(0.22, 0.28, 0.55, 16, 0x2f2a3a, -2.2, 0.55, -1.0);
+  // Ink bottle (glass-like dark)
+  const glassMat = new THREE.MeshStandardMaterial({ color: 0x2f2a3a, roughness: 0.25, metalness: 0.2, transparent: true, opacity: 0.92 });
+  const bottle = cyl(0.28, 0.34, 0.65, 20, glassMat, -2.5, 0.58, -1.1);
   deskGroup.add(bottle);
-  const bottleNeck = cyl(0.12, 0.18, 0.2, 16, 0x3a3445, -2.2, 0.9, -1.0);
-  deskGroup.add(bottleNeck);
-  const bottleCap = cyl(0.14, 0.14, 0.06, 16, 0x6a5a4a, -2.2, 1.03, -1.0);
-  deskGroup.add(bottleCap);
+  const neck = cyl(0.14, 0.20, 0.22, 16, glassMat, -2.5, 0.98, -1.1);
+  deskGroup.add(neck);
+  const cap = cyl(0.17, 0.17, 0.08, 16, mat(0x7a6652, 0.5, 0.2), -2.5, 1.12, -1.1);
+  deskGroup.add(cap);
+  // ink inside
+  const ink = cyl(0.23, 0.28, 0.3, 16, mat(0x1a1a2a, 0.4, 0.1), -2.5, 0.46, -1.1);
+  deskGroup.add(ink);
 
-  // Quill (simple)
-  const quillStem = box(0.05, 0.05, 1.8, 0xd9c9a8, -1.5, 0.34, -1.2);
-  quillStem.rotation.y = 0.5;
-  deskGroup.add(quillStem);
-  const quillTip = box(0.04, 0.04, 0.35, 0x3a2a1f, -1.1, 0.34, -0.82);
-  quillTip.rotation.y = 0.5;
-  deskGroup.add(quillTip);
+  // Quill
+  const quillGroup = new THREE.Group();
+  quillGroup.position.set(-1.6, 0.33, -1.2);
+  quillGroup.rotation.y = 0.55;
+  // shaft
+  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.02, 1.9, 10), mat(0xe8dcc2, 0.7, 0.05));
+  shaft.rotation.z = Math.PI / 2;
+  quillGroup.add(shaft);
+  // nib
+  const nib = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.005, 0.25, 8), mat(0x5a4a3a, 0.5, 0.2));
+  nib.rotation.z = Math.PI / 2;
+  nib.position.x = 1.05;
+  quillGroup.add(nib);
+  // feather vane
+  const featherMat = mat(0xded2b8, 0.85, 0.02);
+  for (let i=0;i<7;i++) {
+    const f = box(0.18, 0.005, 0.35 - i*0.03, featherMat, -0.2 - i*0.1, 0.01, 0.12 - i*0.01, 0, 0, 0.1);
+    quillGroup.add(f);
+    const f2 = box(0.18, 0.005, 0.35 - i*0.03, featherMat, -0.2 - i*0.1, 0.01, -0.12 + i*0.01, 0, 0, 0.1);
+    quillGroup.add(f2);
+  }
+  deskGroup.add(quillGroup);
 
   // Candle
-  const candle = cyl(0.26, 0.28, 1.1, 18, 0xe8dcc0, -3.2, 0.82, 1.2);
+  const candleMat = mat(0xe8dcc0, 0.8, 0.02);
+  const candle = cyl(0.28, 0.32, 1.2, 20, candleMat, -3.2, 0.86, 1.3);
   deskGroup.add(candle);
-  const wick = cyl(0.02, 0.02, 0.12, 8, 0x3a2a1f, -3.2, 1.42, 1.2);
+  // wax drips
+  const drip1 = cyl(0.07, 0.1, 0.35, 10, mat(0xddd0b2, 0.8, 0.02), -3.0, 0.95, 1.35);
+  drip1.rotation.z = 0.35;
+  deskGroup.add(drip1);
+  // wick
+  const wick = cyl(0.02, 0.02, 0.14, 8, mat(0x2a1f1a, 0.9, 0), -3.2, 1.52, 1.3);
   deskGroup.add(wick);
 
-  // Flame (glowing sprite-ish via small spheres)
-  const flameGeo = new THREE.SphereGeometry(0.12, 10, 10);
+  // Flame
   const flameMat = new THREE.MeshBasicMaterial({ color: 0xffc86a });
-  const flame = new THREE.Mesh(flameGeo, flameMat);
-  flame.position.set(-3.2, 1.56, 1.2);
-  flame.scale.set(0.8, 1.4, 0.8);
+  const flame = new THREE.Mesh(new THREE.SphereGeometry(0.13, 12, 12), flameMat);
+  flame.position.set(-3.2, 1.66, 1.3);
+  flame.scale.set(0.8, 1.5, 0.8);
   flame.name = 'flame';
   deskGroup.add(flame);
-
-  const flameInner = new THREE.Mesh(new THREE.SphereGeometry(0.07, 10, 10), new THREE.MeshBasicMaterial({ color: 0xfff0b0 }));
-  flameInner.position.set(-3.2, 1.58, 1.2);
+  const flameInner = new THREE.Mesh(new THREE.SphereGeometry(0.07, 10, 10), new THREE.MeshBasicMaterial({ color: 0xfff2b8 }));
+  flameInner.position.set(-3.2, 1.68, 1.3);
   flameInner.scale.set(0.7, 1.3, 0.7);
   flameInner.name = 'flameInner';
   deskGroup.add(flameInner);
 
-  // Small paper stack
-  const p1 = box(1.8, 0.03, 2.3, 0xe7d8b8, 2.8, 0.3, -0.8);
-  p1.rotation.y = 0.12;
-  deskGroup.add(p1);
-  const p2 = box(1.75, 0.03, 2.25, 0xe2d1ad, 2.85, 0.34, -0.75);
-  p2.rotation.y = 0.18;
-  deskGroup.add(p2);
+  // Candle holder base
+  const holder = cyl(0.42, 0.5, 0.1, 20, mat(0x8a7358, 0.45, 0.25), -3.2, 0.3, 1.3);
+  deskGroup.add(holder);
 
-  // A small red ribbon/string near envelope
-  const ribbon = box(0.9, 0.015, 0.08, 0x7a3a2f, 0.3, 0.48, 0.95);
-  ribbon.rotation.y = -0.18;
-  deskGroup.add(ribbon);
+  // Extra paper sheets
+  const paperMat = mat(0xe9dcc0, 0.95, 0.01);
+  const p1 = box(1.9, 0.025, 2.5, paperMat, 3.0, 0.29, -0.7, 0, 0.12, 0);
+  deskGroup.add(p1);
+  const p2 = box(1.85, 0.025, 2.45, mat(0xe2d3b2, 0.95, 0.01), 3.05, 0.33, -0.65, 0, 0.18, 0);
+  deskGroup.add(p2);
+  // lines on top paper
+  for (let i=0;i<6;i++) {
+    const ln = box(1.1 - i*0.08, 0.005, 0.03, mat(0x9a8675,0.9,0), 3.05, 0.35, -1.25 + i*0.25, 0, 0.18, 0);
+    deskGroup.add(ln);
+  }
+
+  // Small wax seal stamp
+  const stampHandle = cyl(0.12, 0.14, 0.7, 14, mat(0x6a4a35, 0.7, 0.05), 2.2, 0.65, 1.8);
+  deskGroup.add(stampHandle);
+  const stampBase = cyl(0.25, 0.25, 0.1, 16, mat(0xb08a5a, 0.4, 0.3), 2.2, 0.28, 1.8);
+  deskGroup.add(stampBase);
+
+  // Soft shadow blobs (fake)
+  const shadowMat = new THREE.MeshBasicMaterial({ color: 0x1a120d, transparent: true, opacity: 0.18 });
+  const s1 = new THREE.Mesh(new THREE.CircleGeometry(1.7, 28), shadowMat);
+  s1.rotation.x = -Math.PI/2; s1.position.set(0.2, 0.275, 0.35); deskGroup.add(s1);
+  const s2 = new THREE.Mesh(new THREE.CircleGeometry(0.7, 24), shadowMat);
+  s2.rotation.x = -Math.PI/2; s2.position.set(-2.5, 0.275, -1.1); deskGroup.add(s2);
+  const s3 = new THREE.Mesh(new THREE.CircleGeometry(0.65, 24), shadowMat);
+  s3.rotation.x = -Math.PI/2; s3.position.set(-3.2, 0.275, 1.3); deskGroup.add(s3);
 }
 
 function setupControls() {
@@ -300,7 +419,6 @@ function onPointerDown(e) {
   if (canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId);
   hideHint();
 }
-
 function onPointerMove(e) {
   if (!isDragging || !prevPointer) return;
   const dx = e.clientX - prevPointer.x;
@@ -311,7 +429,6 @@ function onPointerMove(e) {
   targetRotY = Math.max(-1.2, Math.min(1.2, targetRotY));
   prevPointer = { x: e.clientX, y: e.clientY };
 }
-
 function onPointerUp(e) {
   if (!isDragging) return;
   isDragging = false;
@@ -324,7 +441,6 @@ function onPointerUp(e) {
   prevPointer = null;
   pointerDownPos = null;
 }
-
 function hideHint() {
   if (hintHidden) return;
   hintHidden = true;
@@ -338,7 +454,6 @@ function handlePick(e) {
   const x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
   const y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
   raycaster.setFromCamera({ x, y }, camera);
-
   const targets = [];
   envelopeGroup.traverse((obj) => { if (obj.isMesh) targets.push(obj); });
   const hits = raycaster.intersectObjects(targets, false);
@@ -347,7 +462,6 @@ function handlePick(e) {
     pulseEnvelope();
   }
 }
-
 function pulseEnvelope() {
   if (!envelopeGroup) return;
   envelopeGroup.userData.pulse = 1;
@@ -359,28 +473,22 @@ function onResize() {
   const h = wrap.clientHeight;
   if (w === 0 || h === 0) return;
   camera.aspect = w / h;
-  camera.updateProjectionMatrix();
+  setCameraForSize();
   renderer.setSize(w, h, false);
 }
 
 function animate() {
   animId = requestAnimationFrame(animate);
   if (!renderer || !scene || !camera || !deskGroup) return;
-
   const t = performance.now() * 0.001;
 
-  // Smooth camera/table rotation
   currentRotY += (targetRotY - currentRotY) * 0.08;
   currentRotX += (targetRotX - currentRotX) * 0.08;
   deskGroup.rotation.y = currentRotY;
   deskGroup.rotation.x = currentRotX;
 
-  // Gentle idle drift
-  if (!isDragging) {
-    targetRotY += 0.0008;
-  }
+  if (!isDragging) targetRotY += 0.0008;
 
-  // Candle flicker
   if (candleLight) {
     candleLight.intensity = 1.45 + Math.sin(t * 8) * 0.12 + Math.sin(t * 15.3) * 0.06;
     candleLight.position.x = -2.8 + Math.sin(t * 6) * 0.02;
@@ -389,7 +497,7 @@ function animate() {
   const flameInner = deskGroup.getObjectByName('flameInner');
   if (flame) {
     const s = 1 + Math.sin(t * 10) * 0.08;
-    flame.scale.set(0.8 * s, 1.4 * s, 0.8 * s);
+    flame.scale.set(0.8 * s, 1.5 * s, 0.8 * s);
     flame.position.x = -3.2 + Math.sin(t * 7) * 0.015;
   }
   if (flameInner) {
@@ -398,13 +506,12 @@ function animate() {
     flameInner.position.x = -3.2 + Math.sin(t * 7) * 0.015;
   }
 
-  // Envelope pulse when clicked
   if (envelopeGroup && envelopeGroup.userData.pulse > 0) {
     envelopeGroup.userData.pulse -= 0.04;
     const p = envelopeGroup.userData.pulse;
-    envelopeGroup.position.y = 0.42 + Math.sin(p * Math.PI) * 0.12;
+    envelopeGroup.position.y = 0.43 + Math.sin(p * Math.PI) * 0.12;
   } else if (envelopeGroup) {
-    envelopeGroup.position.y = 0.42 + Math.sin(t * 1.5) * 0.01;
+    envelopeGroup.position.y = 0.43 + Math.sin(t * 1.5) * 0.008;
   }
 
   renderer.render(scene, camera);

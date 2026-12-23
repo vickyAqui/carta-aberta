@@ -421,11 +421,11 @@ p, h1, h2, h3 { margin: 0; }
 }
 
 @media (max-width: 700px) {
-  .scene-page { padding: 20px 14px 36px; }
-  .canvas-wrap { min-height: 320px; height: 105vw; max-height: 460px; }
+  .scene-page { padding: 16px 12px 28px; }
+  .canvas-wrap { min-height: 280px; height: 78vw; max-height: 420px; }
   .masthead-sub { font-size: 18px; }
   .paper-greeting { font-size: 36px; }
-  .paper-body p { font-size: 23px; line-height: 1.8; }
+  .paper-body p { font-size: 22px; line-height: 1.8; margin-bottom: 16px; }
   .paper-emphasis { font-size: 28px !important; }
   .paper-sign { font-size: 48px; }
 }
@@ -443,4 +443,30 @@ p, h1, h2, h3 { margin: 0; }
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Extra mobile fixes */
+@media (max-width: 700px) {
+  .masthead { margin: 6px auto 16px; padding: 6px 6px 0; }
+  .masthead-small { font-size: 11px; letter-spacing: 2px; margin-bottom: 12px; }
+  .masthead-title { font-size: 32px; line-height: 1.15; }
+  .masthead-sub { font-size: 16px; }
+  .desk-frame { box-shadow: 0 0 0 2px #6a4d33, 0 0 0 4px #3b2a1d, 0 12px 28px rgba(0,0,0,0.35); }
+  .desk-frame-bar { padding: 10px 12px; }
+  .bar-title { font-size: 15px; }
+  .scene-hint { font-size: 12px; padding: 8px 12px; max-width: calc(100% - 16px); }
+  .scene-note { font-size: 15px; }
+  .letter-overlay { padding: 12px 8px 20px; }
+  .paper { padding: 42px 18px 34px; }
+  .paper-date { font-size: 14px; margin-bottom: 20px; }
+  .paper-greeting { font-size: 34px; }
+  .paper-body p { font-size: 21px; line-height: 1.8; }
+  .paper-emphasis { font-size: 25px !important; }
+  .paper-sign { font-size: 44px; }
+  .close-letter { width: 40px; height: 40px; margin-right: 0; }
+}
+@media (max-width: 420px) {
+  .canvas-wrap { min-height: 260px; height: 82vw; max-height: 360px; }
+  .masthead-title { font-size: 29px; }
+  .paper-body p { font-size: 20px; }
 }
