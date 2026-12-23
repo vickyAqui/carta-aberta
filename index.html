@@ -4,97 +4,95 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Uma carta da Vicky</title>
-  <meta name="description" content="Uma carta de Natal da Vicky." />
+  <meta name="description" content="Uma carta antiga, escrita à mão, da Vicky." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Press+Start+2P&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=IM+Fell+English:ital@0;1&family=La+Belle+Aurore&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="snow" aria-hidden="true" id="snow"></div>
+  <div class="page-noise" aria-hidden="true"></div>
 
-  <main>
-    <section class="hero" id="inicio">
-      <p class="eyebrow">uma carta de natal</p>
-      <h1 class="hero-title">
-        <span class="hero-title-top">para os meus</span>
-        <span class="hero-title-main">Senhores &amp; Senhoritas</span>
-        <span class="hero-title-bottom">favoritos</span>
-      </h1>
-      <p class="hero-sub">Tem uma coisinha aqui dentro... (prometo que é do coração).</p>
+  <main class="scene-page">
+    <header class="masthead">
+      <p class="masthead-small">uma correspondência especial</p>
+      <h1 class="masthead-title">Há uma carta sobre a mesa</h1>
+      <p class="masthead-sub">Gire a mesa, encontre o envelope e toque nele para abrir.</p>
+    </header>
 
-      <div class="envelope-wrap">
-        <button class="envelope" id="openLetterBtn" aria-label="Abrir a carta" aria-expanded="false" aria-controls="carta">
-          <div class="envelope-shadow"></div>
-          <div class="envelope-back"></div>
-          <div class="envelope-letter-peek">
-            <div class="peek-lines">
-              <span></span><span></span><span></span>
-            </div>
-            <div class="peek-heart">♥</div>
+    <section class="desk-scene" aria-label="Mesa com envelope em 3D">
+      <div class="desk-frame">
+        <div class="desk-frame-bar">
+          <span class="bar-ornament">✦</span>
+          <span class="bar-title">Mesa da Vicky</span>
+          <span class="bar-ornament">✦</span>
+        </div>
+        <div class="canvas-wrap" id="canvasWrap">
+          <canvas id="sceneCanvas"></canvas>
+          <div class="scene-loading" id="sceneLoading">
+            <p>Acendendo as velas...</p>
           </div>
-          <div class="envelope-front"></div>
-          <div class="envelope-flap"></div>
-          <div class="envelope-seal">
-            <span class="seal-pixel">❤</span>
-          </div>
-        </button>
-        <p class="tap-hint" id="tapHint"><span class="tap-icon">✉</span> Toque no envelope para abrir</p>
+          <div class="scene-hint" id="sceneHint">arraste para olhar ao redor • toque no envelope</div>
+        </div>
       </div>
+      <p class="scene-note" id="sceneNote">Dica: o envelope guarda uma carta escrita à mão.</p>
     </section>
 
-    <section class="letter-section" id="carta" aria-hidden="true">
-      <div class="letter-paper">
-        <div class="paper-tape paper-tape-left"></div>
-        <div class="paper-tape paper-tape-right"></div>
-        <p class="letter-date">Natal de 2026</p>
-        <p class="letter-greeting">Oi, senhores e senhoritas,</p>
+    <section class="letter-overlay" id="letterOverlay" aria-hidden="true">
+      <div class="letter-modal">
+        <button class="close-letter" id="closeLetterBtn" type="button" aria-label="Fechar carta">✕</button>
+        <div class="paper" id="paper">
+          <div class="paper-stain paper-stain-a" aria-hidden="true"></div>
+          <div class="paper-stain paper-stain-b" aria-hidden="true"></div>
+          <div class="paper-inner">
+            <p class="paper-date">Noite de Natal, 2026</p>
+            <p class="paper-greeting">Oi, senhores e senhoritas,</p>
 
-        <div class="letter-body">
-          <p>
-            Eu sou a Vicky. E, bom... se você está lendo isso, provavelmente já sabe que eu sou a Vicky.
-            (Pontos pela observação, senhor(a) detetive.)
-          </p>
-          <p>
-            Eu tô mandando essa carta pra algumas pessoas muito especiais. Se você recebeu ela,
-            é porque você é uma das pessoas que me fazem não querer desistir de tudo.
-            E isso é grande. É muito grande.
-          </p>
-          <p>
-            Senhor Sanduba, Senhorita Aiko, Senhorita Ivy, Senhor Guaxih, Senhor Kore, Senhor Ziboy
-            e Senhorita Ellyn: eu simplesmente amo vocês de todo o meu coração.
-          </p>
-          <p>
-            Os momentos que a gente passa junto são incríveis. Vocês foram o primeiro grupo de amigos
-            online que eu encontrei pessoalmente, e sinceramente eu não sei como eu estaria agora sem vocês.
-            Mesmo com algumas desavenças, cada momento é especial pra mim.
-          </p>
-          <p>
-            Eu queria me desculpar por não poder dar um presente de verdade. Mas eu espero que essa
-            simples carta consiga demonstrar, nem que seja um pouquinho, o quanto cada um de vocês é especial.
-          </p>
-          <p class="letter-highlight">
-            Muito obrigada por fazerem parte da minha vida.
-          </p>
-          <p>
-            Vocês são importantes pra mim de um jeito que eu nem sempre consigo explicar direito.
-            Mas eu tô aqui, tentando, porque vocês merecem saber.
-          </p>
+            <div class="paper-body">
+              <p>
+                Eu sou a Vicky. E, bom... se você está lendo isso, provavelmente já sabe que eu sou a Vicky.
+                <span class="ink-aside">(pontos pela observação, senhor(a) detetive.)</span>
+              </p>
+              <p>
+                Eu tô mandando essa carta pra algumas pessoas muito especiais. Se você recebeu ela,
+                é porque você é uma das pessoas que me fazem não querer desistir de tudo.
+                E isso é grande. É muito grande.
+              </p>
+              <p>
+                <span class="ink-name">Sanduba</span>, <span class="ink-name">Senhorita Aiko</span>,
+                <span class="ink-name">Senhorita Ivy</span>, <span class="ink-name">Senhor Guaxih</span>,
+                <span class="ink-name">Senhor Kore</span>, <span class="ink-name">Ziboy</span> e
+                <span class="ink-name">Senhorita Ellyn</span>: eu simplesmente amo vocês de todo o meu coração.
+              </p>
+              <p>
+                Os momentos que a gente passa junto são incríveis. Vocês foram o primeiro grupo de amigos
+                online que eu encontrei pessoalmente, e sinceramente eu não sei como eu estaria agora sem vocês.
+                Mesmo com algumas desavenças, cada momento é especial pra mim.
+              </p>
+              <p>
+                Eu queria me desculpar por não poder dar um presente de verdade. Mas eu espero que essa
+                simples carta consiga demonstrar, nem que seja um pouquinho, o quanto cada um de vocês é especial.
+              </p>
+              <p class="paper-emphasis">
+                Muito obrigada por fazerem parte da minha vida.
+              </p>
+              <p>
+                Vocês são importantes pra mim de um jeito que eu nem sempre consigo explicar direito.
+                Mas eu tô aqui, tentando, porque vocês merecem saber.
+              </p>
+            </div>
+
+            <div class="paper-signature">
+              <p class="paper-closing">Feliz Natal!!! &lt;3</p>
+              <p class="paper-sign">Vicky</p>
+            </div>
+          </div>
         </div>
-
-        <div class="letter-signature">
-          <p class="signature-closing">Feliz Natal!!! &lt;3</p>
-          <p class="signature-name">Vicky</p>
-        </div>
-      </div>
-
-      <div class="scroll-cue">
-        <p>fim da carta (mas não do carinho)</p>
-        <div class="scroll-arrow">♥</div>
       </div>
     </section>
   </main>
 
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
